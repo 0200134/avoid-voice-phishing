@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'none'; img-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>보이스피싱 예방 도우미</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="src/app.mjs"></script>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <p class="eyebrow">내 기기에서 확인하는 사기 의심 신호</p>
+      <h1>보이스피싱 예방 도우미</h1>
+      <p>수상한 대화나 문자를 붙여 넣고, 잠시 멈춰 확인하세요.</p>
+    </div>
+  </header>
+  <main class="container layout">
+    <section aria-labelledby="input-title" class="card">
+      <h2 id="input-title">내용 확인하기</h2>
+      <p class="description">입력한 내용은 이 페이지에서만 분석합니다. 주민등록번호, 계좌번호 등 민감한 정보는 빼고 입력하세요.</p>
+      <label for="message">대화 또는 문자 내용</label>
+      <textarea id="message" rows="9" maxlength="20000" placeholder="예: 검찰인데 수사 중이니 안전계좌로 송금하세요."></textarea>
+      <label for="links">확인할 링크 <span class="optional">(선택, 한 줄에 하나씩)</span></label>
+      <textarea id="links" rows="4" maxlength="10000" placeholder="예: https://example.com"></textarea>
+      <p class="hint">본문의 http:// 또는 https:// 링크도 함께 확인합니다. 링크에는 접속하지 않습니다.</p>
+      <button id="clear" type="button">입력 지우기</button>
+    </section>
+    <section aria-labelledby="result-title" class="card result-card">
+      <h2 id="result-title">분석 결과</h2>
+      <div id="result" aria-live="polite" aria-atomic="true">
+        <p>내용이나 링크를 입력하면 의심 신호를 확인합니다.</p>
+      </div>
+      <button id="speak" type="button">결과 음성으로 듣기</button>
+      <p id="voice-status" class="hint" aria-live="polite">기기의 한국어 음성이 필요합니다. 입력 내용은 읽지 않습니다.</p>
+      <div class="notice">
+        <h3>의심스러울 때는</h3>
+        <ol>
+          <li>통화를 끊고 송금이나 앱 설치를 멈추세요.</li>
+          <li>상대가 알려준 번호가 아닌 기관의 공식 번호로 직접 확인하세요.</li>
+          <li>이미 송금했다면 즉시 금융회사와 경찰 <strong>112</strong>에 연락하세요.</li>
+        </ol>
+      </div>
+    </section>
+  </main>
+  <footer class="container footer">
+    <p>이 도구는 규칙 기반 참고용이며 사기 여부를 확정하지 않습니다. 경고가 없어도 안전을 보장하지 않습니다.</p>
+    <p>통화 녹음·음성 인식·AI 음성 판별은 제공하지 않습니다.</p>
+  </footer>
+</body>
+</html>
